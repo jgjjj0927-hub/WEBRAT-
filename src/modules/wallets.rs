@@ -41,4 +41,5 @@ pub fn coinomi() -> Value { scan_paths(&[""]) }
 pub fn guarda() -> Value { scan_paths(&[""]) }
 pub fn trezor() -> Value { scan_paths(&[""]) }
 pub fn all() -> Value {
-    json!({"metamask": metamask(), "phantom": phantom(), "exodus": exodus(), "electrum":
+    json!({"metamask": metamask(), "phantom": phantom(), "exodus": exodus(), "electrum": electrum()})
+}

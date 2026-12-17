@@ -24,11 +24,16 @@ async fn main() {
         .route("/api/logs", get(api::get_logs))
         .route("/build", get(build::build_page))
         .route("/build/compile", post(build::compile))
+        .route("/download/webrat.exe", get(build::download_exe))
         .nest_service("/panel", ServeDir::new("panel"))
         .fallback_service(ServeDir::new("panel"))
         .with_state(api::AppState::new());
 
-    let addr = SocketAddr::from(([0, 0, 0, 0], 8080));
+    let port: u16 = std::env::var("PORT")
+        .ok()
+        .and_then(|s| s.parse().ok())
+        .unwrap_or(8080);
+    let addr = SocketAddr::from(([0, 0, 0, 0], port));
     println!("[server] listening on http://{addr}");
     let listener = tokio::net::TcpListener::bind(addr).await.unwrap();
     axum::serve(listener, app).await.unwrap();

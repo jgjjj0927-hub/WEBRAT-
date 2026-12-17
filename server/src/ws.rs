@@ -101,13 +101,16 @@ async fn handle_socket(socket: WebSocket, st: AppState) {
                             let data = v.get("data").cloned().unwrap_or(json!({}));
                             if id > 0 {
                                 let conn = crate::db::conn().lock().unwrap();
+                                let cmd_name: String = conn
+                                    .query_row("SELECT cmd FROM commands WHERE id=?1", [id], |r| r.get(0))
+                                    .unwrap_or_default();
                                 let _ = conn.execute(
                                     "UPDATE commands SET result=?1, done=1 WHERE id=?2",
                                     rusqlite::params![data.to_string(), id],
                                 );
                                 let _ = conn.execute(
                                     "INSERT INTO logs (bot_id, level, msg, created_at) VALUES (?1, ?2, ?3, ?4)",
-                                    rusqlite::params![bot_id, "result", data.to_string(), now()],
+                                    rusqlite::params![bot_id, "result", format!("{} {}", cmd_name, data.to_string()), now()],
                                 );
                             }
                         }

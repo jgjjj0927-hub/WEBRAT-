@@ -1,5 +1,9 @@
-// src/config.rs
+// src/config.rs// src/config.rs
 use serde::{Deserialize, Serialize};
+
+mod build_env {
+    include!("build_env.rs");
+}
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Config {
@@ -15,9 +19,9 @@ pub struct Config {
 impl Default for Config {
     fn default() -> Self {
         Self {
-            c2_url: "https://your-domain.example".to_string(),
-            ws_url: "wss://your-domain.example/ws".to_string(),
-            api_key: "CHANGE_ME".to_string(),
+            c2_url: build_env::C2_URL.to_string(),
+            ws_url: build_env::WS_URL.to_string(),
+            api_key: build_env::API_KEY.to_string(),
             bot_id: "".to_string(),
             reconnect_sec: 10,
             heartbeat_sec: 30,

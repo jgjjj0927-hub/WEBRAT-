@@ -43,4 +43,14 @@ pub async fn connect(cfg: &Config) -> Result<(), Box<dyn std::error::Error>> {
                             }
                         }
                     }
-                    Some(Ok(Message::Ping(p))) => { let _ = write
+                    Some(Ok(Message::Ping(p))) => { let _ = write.send(Message::Pong(p)).await; }
+                    Some(Ok(Message::Close(_))) => break,
+                    Some(Err(e)) => return Err(e.into()),
+                    None => break,
+                    _ => {}
+                }
+            }
+        }
+    }
+    Ok(())
+}

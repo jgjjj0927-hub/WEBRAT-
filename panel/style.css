@@ -1,0 +1,36 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #0a0a0d; color: #e6e6ea; font-family: ui-monospace, monospace; }
+.screen { position: fixed; inset: 0; }
+.hidden { display: none; }
+
+#login { display: flex; align-items: center; justify-content: center; }
+.card { background: #14141c; padding: 32px; border-radius: 12px; width: 320px; border: 1px solid #ff5fa2; }
+.card h1 { color: #ff5fa2; margin-bottom: 16px; text-align: center; letter-spacing: 4px; }
+.card input { width: 100%; padding: 10px; margin: 6px 0; background: #0a0a0d; border: 1px solid #333; color: #eee; border-radius: 6px; }
+.card button { width: 100%; padding: 12px; margin-top: 12px; background: #ff5fa2; border: none; color: #fff; border-radius: 6px; cursor: pointer; font-weight: bold; }
+.err { color: #ff4444; margin-top: 8px; font-size: 12px; }
+
+#app { display: flex; flex-direction: column; }
+header { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #14141c; border-bottom: 1px solid #333; }
+header .logo { color: #ff5fa2; font-weight: bold; letter-spacing: 2px; }
+header #who { margin-left: auto; }
+header button { background: #333; color: #eee; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+
+main { flex: 1; display: flex; overflow: hidden; }
+aside { width: 280px; background: #0f0f16; border-right: 1px solid #333; overflow-y: auto; padding: 12px; }
+aside h2 { color: #ff5fa2; font-size: 14px; margin-bottom: 8px; }
+.bot { padding: 8px; margin-bottom: 6px; background: #14141c; border-radius: 6px; cursor: pointer; border: 1px solid transparent; }
+.bot:hover, .bot.active { border-color: #ff5fa2; }
+.bot .id { font-size: 10px; color: #888; }
+.bot .host { font-weight: bold; }
+
+section { flex: 1; padding: 16px; overflow-y: auto; }
+#bot-info { background: #14141c; padding: 12px; border-radius: 8px; margin-bottom: 12px; font-size: 12px; white-space: pre-wrap; }
+#controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+#controls button { padding: 8px 12px; background: #ff5fa2; border: none; color: #fff; border-radius: 6px; cursor: pointer; font-size: 12px; }
+#cmd-input { display: flex; gap: 6px; margin-bottom: 12px; }
+#shell-in { flex: 1; padding: 8px; background: #14141c; border: 1px solid #333; color: #eee; border-radius: 6px; }
+#btn-shell { padding: 8px 16px; background: #ff5fa2; border: none; color: #fff; border-radius: 6px; cursor: pointer; }
+#logs { background: #0f0f16; border: 1px solid #333; border-radius: 8px; padding: 12px; max-height: 300px; overflow-y: auto; font-size: 11px; white-space: pre-wrap; }
+#live { margin-top: 12px; display: flex; gap: 12px; flex-wrap: wrap; }
+#live-screen, #live-camera { max-width: 100%; border-radius: 8px; border: 1px solid #333; }
